@@ -30,6 +30,7 @@ Verified in this build (12 December 2026):
   - the **text edition** (`?edition=text`): two complete playthroughs and save/resume.
 - **Accessibility:** axe-core (WCAG 2.0/2.1 A and AA) reports zero violations on every phase of the text edition and on the game edition's title, about, naming, in-game HUD, dialogue, pause, governance and laboratory screens. The 3D scene itself is a canvas: a screen-reader user should use the text edition, which is linked from the title screen.
 - **Frame rate:** about 60 frames per second on an Apple M3 in Chromium. In a software renderer (no GPU) it falls to about 2, and the game then turns off shadows and lowers resolution automatically. That is still slow: on a machine without graphics acceleration, use the text edition.
+- **Deployment:** live at https://aporia-of-sovereignty.vercel.app. The game-edition playthrough, the demonstration, the laboratory and the text-edition playthroughs pass against the live site on desktop and an emulated phone (14 tests, `npx playwright test -c playwright.live.config.ts e2e/game.spec.ts e2e/play.spec.ts`).
 - **Printing:** the portrait was rendered to a Letter-size PDF in Chromium and inspected (text edition).
 
 Not verified:
