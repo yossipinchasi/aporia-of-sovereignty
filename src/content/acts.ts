@@ -53,6 +53,8 @@ export interface Act {
   numeral: string
   title: string
   epigraph: string
+  /** where the epigraph comes from: a cited passage, or the game's own gloss */
+  epiSource: string
   thinker: 'Plato' | 'Machiavelli' | 'Hobbes' | 'Locke'
   year: number
   intro: (s: GameState) => string
@@ -74,6 +76,7 @@ const actI: Act = {
   numeral: 'I',
   title: 'The Founding',
   epigraph: 'A people must agree on who should rule before it can agree on anything else.',
+  epiSource: 'The game’s gloss on Republic II–IV, not a quotation',
   thinker: 'Plato',
   year: 1,
   intro: (s) =>
@@ -407,7 +410,8 @@ const actII: Act = {
   id: 'power',
   numeral: 'II',
   title: 'The Price of Power',
-  epigraph: 'Everyone sees what you appear to be; few touch what you are.',
+  epigraph: 'Every one sees what you appear to be, few really know what you are.',
+  epiSource: 'Machiavelli, The Prince, ch. XVIII (tr. Marriott)',
   thinker: 'Machiavelli',
   year: 26,
   intro: (s) =>
@@ -726,6 +730,7 @@ const actIII: Act = {
   numeral: 'III',
   title: 'The Crisis of Order',
   epigraph: 'Each district reasons well. Together, they are ruined.',
+  epiSource: 'The game’s gloss on Leviathan ch. XIII, not a quotation',
   thinker: 'Hobbes',
   year: 51,
   intro: (s) =>
@@ -942,7 +947,8 @@ const actIV: Act = {
   id: 'trust',
   numeral: 'IV',
   title: 'The Limits of Trust',
-  epigraph: 'Who shall be judge whether his trustee or deputy acts well, and according to the trust reposed in him?',
+  epigraph: '… who shall be judge whether his trustee or deputy acts well, and according to the trust reposed in him, but he who deputes him …',
+  epiSource: 'Locke, Second Treatise, §240 (excerpt)',
   thinker: 'Locke',
   year: 76,
   intro: (s) =>

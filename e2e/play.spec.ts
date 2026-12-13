@@ -44,9 +44,9 @@ async function playFounder(page: Page, pick: number) {
 
 for (const pick of [0, 2]) {
   test(`full playthrough (strategy ${pick})`, async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/?edition=text')
     await page.evaluate(() => localStorage.clear())
-    await page.goto('/')
+    await page.goto('/?edition=text')
     await shot(page, '01-title')
     await page.getByRole('button', { name: 'Found a civilization' }).click()
     await page.waitForTimeout(2600)
@@ -89,7 +89,7 @@ for (const pick of [0, 2]) {
     await page.waitForTimeout(3000)
     await shot(page, '09-revelation')
     await page.getByRole('button', { name: 'The Civilization You Created' }).click()
-    await expect(page.getByText('what guarantees the judgment of those who judge?')).toBeVisible()
+    await expect(page.getByText('how do we cultivate the judgment of those who judge?')).toBeVisible()
     await shot(page, '10-portrait')
     await page.locator('.dnode').first().click()
     await page.locator('.diagram-wrap').scrollIntoViewIfNeeded()
@@ -98,9 +98,9 @@ for (const pick of [0, 2]) {
 }
 
 test('save and resume', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?edition=text')
   await page.evaluate(() => localStorage.clear())
-  await page.goto('/')
+  await page.goto('/?edition=text')
   await page.getByRole('button', { name: 'Found a civilization' }).click()
   await page.getByRole('button', { name: 'Skip' }).click()
   await page.getByLabel('What will your city be called?').fill('Memoria')
@@ -115,7 +115,7 @@ test('save and resume', async ({ page }) => {
 })
 
 test('demo mode reaches the reversal and keyboard works', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?edition=text')
   await page.getByRole('button', { name: 'Demonstration' }).click()
   await page.locator('.demo-item').first().getByRole('button', { name: 'Play' }).click()
   await expect(page.getByText('Years pass.')).toBeVisible()

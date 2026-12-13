@@ -205,11 +205,11 @@ export function Credits({ onBack }: { onBack: () => void }) {
         <ul>
           <li>Plato, <i>Republic</i>, Book III 414b–415d; Book IV 430d–432b, 441e–442d. Quotations from the B. Jowett translation.</li>
           <li>Niccolò Machiavelli, <i>The Prince</i>, chapters IX, XVII–XIX. Quotations from the W. K. Marriott translation (1908).</li>
-          <li>Thomas Hobbes, <i>Leviathan</i> (1651), chapters XIII–XIV, XVII, XVIII, XXI.</li>
+          <li>Thomas Hobbes, <i>Leviathan</i> (1651), chapters XIII–XIV, XVII, XVIII, XXI, XXIX.</li>
           <li>John Locke, <i>Second Treatise of Government</i> (1690), §13, §§87–99, §149, §222, §225, §§240–243.</li>
         </ul>
         <p className="ui" style={{ color: 'rgba(245,240,230,0.7)' }}>
-          Quotations are marked for verification against the course editions. Translations differ, and they could not be checked against the assigned texts while the game was being made. The in-game Commonplace Book has a source ledger linking each mechanic to its textual basis.
+          Every quotation was checked word for word against the public-domain Project Gutenberg texts of these translations (Republic #1497, The Prince #1232, Leviathan #3207, Second Treatise #7370). They have not been checked against the course editions, whose translations and pagination may differ. The in-game Commonplace Book has a source ledger linking each mechanic to its textual basis.
         </p>
         <h3 className="display" style={{ fontSize: 26, marginTop: 26 }}>
           Typefaces

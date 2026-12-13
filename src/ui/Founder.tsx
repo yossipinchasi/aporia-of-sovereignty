@@ -107,7 +107,10 @@ function Desk({ s, set, openCompanion }: { s: GameState; set: Set; openCompanion
           Act {act.numeral} · Year {s.year}
         </div>
         <h2 tabIndex={-1}>{act.title}</h2>
-        <div className="epi">{act.epigraph}</div>
+        <div className="epi">
+          {act.epigraph}
+          <span className="epi-src"> — {act.epiSource}</span>
+        </div>
       </header>
 
       {f.stage === 'counsel' && d && d.kind === 'dilemma' && <Winter s={s} set={set} openCompanion={openCompanion} />}

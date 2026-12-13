@@ -1921,3 +1921,10 @@ blockquote.q cite {
     transition: none !important;
   }
 }
+.epi-src {
+  font-style: normal;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}

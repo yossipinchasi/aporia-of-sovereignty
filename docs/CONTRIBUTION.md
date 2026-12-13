@@ -24,4 +24,4 @@ An essay can state this argument. A game can make the reader live through it. **
 - **It never scores legitimacy.** Legitimacy stays an interpretive question.
 - **It does not make the government secretly guilty.** Six underlying realities are possible, with odds that depend on the civilization. A justified Edict is common, including in centralised cities.
 - **It does not reward one ideology.** Every option carries a cost, which a test enforces. Honesty can start a panic and reassurance can keep a calm. An independent Tribunal can expose an informant. A recall can remove ministers in the middle of a real threat.
-- **It does not end with a moral lecture.** It ends with Plato's question in Locke's terms: *you have decided who judges the judge, but what guarantees the judgment of those who judge?*
+- **It does not end with a moral lecture.** It ends with Plato's question in Locke's terms: *you have decided who judges the judge, but how do we cultivate the judgment of those who judge?*

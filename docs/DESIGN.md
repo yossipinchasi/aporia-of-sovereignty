@@ -17,7 +17,7 @@ The game makes one argument through play: **founding a government also means fou
 | Emergency powers | whether the assemblies are suspended while the Edict is in force |
 | Remedy | what a lawful challenge actually *is* (binding review, recall, an election in four years, or a petition) |
 
-## Structure (≈ 10–15 minutes)
+## Structure (≈ 15–20 minutes in the game edition, 10–15 in the text edition; estimates)
 
 1. **Opening.** Narration, then you name the city.
 2. **Act I, The Founding (Plato).** Who governs; what the Academy teaches; the Tale of the Flood-Stones.
@@ -77,3 +77,19 @@ The engine is pure functions over a `GameState` with a seed. `playStrategy()` dr
 - unit tests across five strategies (`tests/sim.test.ts`): determinism, every decision affecting later events, information hiding, distinct access across strategies, every reality reachable, no reality dominating, traces citing only decisions that were made;
 - the generated comparison report (`docs/PLAYTHROUGHS.md`);
 - demo-mode presets that show the reversal without changing normal play.
+
+## The game edition (`src/game/`)
+
+The game edition is a layer over the same simulation. Nothing in `src/sim/` knows that there is a 3D city: every action in the world calls the same pure functions as the text edition (`choose`, `inquire`, `winterMove`, `allocate`, `takeAction`, `recordJudgment`, `decide`), so the two editions share saves and tests.
+
+**From state to world.** `quests.ts › scene(state, progress)` turns the current state into the people, objects and objective of the moment: the counsellors of the current decision standing at the decision's place, inquiry scrolls at the landmarks they concern, the lectern, and in the citizen phase the keeper of each investigation (the archivist, the harbourmaster, the watch sergeant…), each marked open, closed or done according to `actionStatus`. A closed door is still visited: the keeper explains why it is closed, and the attempt is recorded, because finding a door shut is itself evidence about the civilization.
+
+**The city remembers.** `Buildings.tsx` draws each institution from the state. A Protector's Hall is a keep with a tower, a Council's has a colonnade, an Assembly's is open steps. A sealed archive is barred, an open one has reading tables. The Tribunal is a ruin, a court in the Hall's shadow, or a temple on its own steps. The watch tower appears in the second era and a brazier burns under standing emergency powers. Houses multiply with prosperity, and snow falls in the Long Winter. When a building changes, it rises out of the ground, so the player sees the consequence of the decree before reading it.
+
+**Movement.** `layout.ts` rasterises the city into a 0.5-unit walk grid (buildings, water, walls, market stalls). The player slides along walls; clicks are routed with A* and string-pulled into straight segments. `tests/layout.test.ts` and `tests/scene.test.ts` check that every door, person and object is on walkable, reachable ground for every preset strategy at every step.
+
+**Modes.** On the ground the camera follows the player. **G** lifts it into the governance view (the founder's ledger and treasury, with the institutions named over the city), and that view is taken away at the reversal. Consequences, the passing of years and the final tour are camera cinematics over the real city.
+
+**Sound.** `audio.ts` synthesises everything with Web Audio: the sea, wind, a drone and plucked strings in D Dorian, bells, footsteps, paper. No recorded assets are used.
+
+**Rendering cost.** About 60 fps on an Apple M3. The houses are instanced, materials are shared, and `PerformanceMonitor` drops shadows and resolution on slow machines.

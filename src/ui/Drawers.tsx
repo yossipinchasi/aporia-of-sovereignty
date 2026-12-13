@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { COMPANION, COMPANION_INDEX, LEDGER } from '../content/companion'
+import { COMPANION, COMPANION_INDEX, EDITIONS, LEDGER, verificationNote } from '../content/companion'
+import type { CompanionEntry } from '../content/companion'
 import { DECISION_INDEX, findOption } from '../content/acts'
 import type { GameState } from '../sim/types'
 
@@ -112,9 +113,16 @@ export function CompanionDrawer({ initial, onClose }: { initial: string | null; 
       )}
       {tab === 'about' && (
         <div className="entry">
-          <p>Quotations come from named public-domain translations: Jowett’s Plato, Marriott’s Machiavelli, the 1651 text of Leviathan, and the 1690 text of the Second Treatise.</p>
+          <p>Every quotation is taken word for word from a public-domain Project Gutenberg text, and an automated test fails if any quotation cannot be found in it. An ellipsis (…) marks an omission. Spelling follows the Gutenberg file, including the 1651 spelling of Leviathan.</p>
+          <ul className="ui" style={{ paddingLeft: 18 }}>
+            {EDITIONS.map((ed) => (
+              <li key={ed.ebook}>
+                {ed.label} (Project Gutenberg eBook #{ed.ebook}). <span className="muted">{ed.note}</span>
+              </li>
+            ))}
+          </ul>
           <p>
-            <span className="verify">Each quotation is marked “verify”</span> because it could not be checked against the course’s assigned editions while the game was being made. Translations differ in wording and line references. Where the exact wording was uncertain, the entry gives a clearly labelled paraphrase.
+            <span className="verify">These are not the course’s assigned editions,</span> which were not available while the game was being made. Translations differ in wording, and editions differ in line and section references, so each quotation should still be checked against the assigned text before it is cited. Summaries are labelled as summaries.
           </p>
           <p>No historical author is given invented dialogue. Every character in the game is fictional.</p>
           <p className="muted">Numbers in the simulation are the bookkeeping of a thought experiment, not measurements of real political behaviour. Legitimacy is never scored.</p>
@@ -124,11 +132,20 @@ export function CompanionDrawer({ initial, onClose }: { initial: string | null; 
   )
 }
 
-function Entry({ e }: { e: (typeof COMPANION)[number] }) {
+const STAGE_LABEL: Record<NonNullable<CompanionEntry['stage']>, string> = {
+  formation: 'Formation of judgment',
+  perception: 'Perception of authority',
+  authorization: 'Authorization of judgment',
+  evaluation: 'Evaluation of authority',
+  all: 'Formation → perception → authorization → evaluation',
+}
+
+function Entry({ e }: { e: CompanionEntry }) {
   return (
     <article className="entry">
       <div className="smallcaps" style={{ color: 'var(--gold)' }}>
         {e.thinker}
+        {e.stage && <span className="muted"> · {STAGE_LABEL[e.stage]}</span>}
       </div>
       <h3>{e.work}</h3>
       <div className="ref">{e.ref}</div>
@@ -137,7 +154,7 @@ function Entry({ e }: { e: (typeof COMPANION)[number] }) {
           “{q.text}”
           <cite>
             {q.source}
-            {q.verify && <span className="verify"> · verify against course edition</span>}
+            <span className={q.verify ? 'verify' : undefined}> · {verificationNote(q)}</span>
           </cite>
         </blockquote>
       ))}
@@ -147,12 +164,42 @@ function Entry({ e }: { e: (typeof COMPANION)[number] }) {
         </p>
       )}
       <dl>
+        {e.closeReading && (
+          <>
+            <dt>Close reading</dt>
+            <dd>{e.closeReading}</dd>
+          </>
+        )}
         <dt>The argument</dt>
         <dd>{e.argument}</dd>
+        {e.competing && e.competing.length > 0 && (
+          <>
+            <dt>Competing interpretations</dt>
+            <dd>
+              <ul style={{ margin: 0, paddingLeft: 18 }}>
+                {e.competing.map((c, k) => (
+                  <li key={k}>{c}</li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        )}
         <dt>How the game translates it</dt>
         <dd>{e.mechanic}</dd>
         <dt>Original position vs. our interpretation</dt>
         <dd>{e.distinction}</dd>
+        {e.objection && (
+          <>
+            <dt>The strongest objection</dt>
+            <dd>{e.objection}</dd>
+          </>
+        )}
+        {e.synthesis && (
+          <>
+            <dt>Place in the argument</dt>
+            <dd>{e.synthesis}</dd>
+          </>
+        )}
       </dl>
     </article>
   )

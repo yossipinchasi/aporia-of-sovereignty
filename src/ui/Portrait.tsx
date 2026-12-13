@@ -283,7 +283,7 @@ export function Portrait({ s, onReplay, onTitle }: { s: GameState; onReplay: () 
 
         <section className="final-question">
           <div className="rule-orn">✦</div>
-          <p className="fq">You have decided who judges the judge. But what guarantees the judgment of those who judge?</p>
+          <p className="fq">You have decided who judges the judge. But how do we cultivate the judgment of those who judge?</p>
           <p style={{ maxWidth: 640, margin: '20px auto', color: 'var(--ink-soft)' }}>
             A political institution has to be judged by the decisions it produces, and also by the conditions it creates for judging it later. Founding a government also means founding part of the mind that will one day evaluate it.
           </p>
